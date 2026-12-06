@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-base: #F3F5F3;
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.9);
       --card-solid: #FFFFFF;
       --teal: #42979A;
       --teal-dark: #315261;
@@ -40,8 +40,8 @@
       background-attachment: fixed;
     }
 
-    /* Привітальний екран */
-    #splashScreen {
+    /* Екран привітання та замку з кодом */
+    #gateScreen {
       position: fixed;
       inset: 0;
       z-index: 200;
@@ -53,31 +53,44 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px;
+      padding: 20px 18px;
       text-align: center;
       cursor: pointer;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    #splashScreen.hidden {
+    #gateScreen.unlocked {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .splash-card {
-      background: rgba(255, 255, 255, 0.84);
+    #gateScreen.code-mode {
+      cursor: default;
+      justify-content: flex-start;
+      padding-top: 28px;
+    }
+
+    .gate-stage {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .welcome-box {
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 32px 28px;
+      padding: 32px 24px;
       box-shadow: 0 12px 32px rgba(49, 82, 97, 0.1);
-      max-width: 380px;
       width: 100%;
     }
 
-    .splash-badge {
+    .gate-badge {
       display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
@@ -87,16 +100,27 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .splash-hero {
+    .cat-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cat-mover {
+      align-self: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 12px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cat-mover.moved-left {
+      transform: translateX(-46px) translateY(-10px);
     }
 
     @keyframes headNod {
@@ -111,16 +135,173 @@
     }
 
     .splash-greeting {
-      font-size: 27px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--teal-dark);
+      margin-top: 10px;
       letter-spacing: -0.3px;
     }
 
     .splash-sub {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--muted);
+      margin-top: 6px;
       font-weight: 500;
+    }
+
+    /* Піксельна бульбашка діалогу над котиком */
+    .pixel-bubble {
+      display: none;
+      position: relative;
+      align-self: flex-end;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      background: #FFFFFF;
+      color: #1A1A1A;
+      border: 3px solid #1A1A1A;
+      box-shadow:
+        inset -3px -3px 0px #C8C8C8,
+        4px 4px 0px rgba(26, 26, 26, 0.14);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      max-width: 235px;
+      text-align: left;
+      animation: popIn 0.25s ease;
+    }
+
+    .pixel-bubble.visible {
+      display: block;
+    }
+
+    .pixel-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -11px;
+      left: 24px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 11px solid #1A1A1A;
+    }
+
+    .pixel-bubble::before {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 26px;
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #FFFFFF;
+      z-index: 1;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Вікно введення коду */
+    .code-panel {
+      display: none;
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 12px 30px rgba(49, 82, 97, 0.1);
+      animation: popIn 0.3s ease;
+    }
+
+    .code-panel.visible {
+      display: block;
+    }
+
+    .code-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 12px;
+    }
+
+    .pin-slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pin-slot {
+      width: 46px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--ivory-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-slot.filled {
+      border-color: var(--teal);
+      background: #FFFFFF;
+    }
+
+    .pin-slot.error {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .code-error {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(49, 82, 97, 0.05);
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .key-btn:active {
+      transform: scale(0.96);
+      background: var(--teal-soft);
+    }
+
+    .key-action {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .key-action.ok {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
     }
 
     /* Головний список */
@@ -467,41 +648,47 @@
 </head>
 <body>
 
-  <!-- ПРИВІТАЛЬНИЙ ЕКРАН -->
-  <div id="splashScreen" onclick="dismissSplash()">
-    <div class="splash-card">
-      <div class="splash-badge">Підготовка · 90 питань</div>
-      <div class="splash-hero">
-        <!-- Котик із малюнка, що плавно нахиляє голову вліво-вправо -->
-        <svg class="nani-cat" width="112" height="112" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Вуса зліва -->
-          <path d="M56 130 L34 142" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M62 137 L44 150" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M69 143 L56 156" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Вуса справа -->
-          <path d="M132 143 L140 158" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M140 138 L151 154" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M148 132 L162 148" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Силует голови та вушок -->
-          <path d="M52 106 C47 72 52 38 68 35 C83 32 92 56 96 67 C101 68 106 67 111 65 C119 47 132 30 146 34 C161 38 162 76 157 107 C152 138 128 153 102 153 C73 153 56 135 52 106 Z" fill="#315261"/>
-          <!-- Внутрішня частина лівого вушка -->
-          <path d="M61 81 C58 63 61 48 69 47 C77 46 83 61 84 77 C84 85 78 89 71 89 C65 89 62 86 61 81 Z" fill="#F8F1B8"/>
-          <!-- Внутрішня частина правого вушка -->
-          <path d="M123 76 C126 60 134 45 142 47 C150 49 150 65 146 82 C144 88 138 91 131 90 C125 89 122 83 123 76 Z" fill="#F8F1B8"/>
-          <!-- Велике ліве око (зовнішній овал) -->
-          <ellipse cx="77" cy="117" rx="16" ry="23" transform="rotate(-24 77 117)" fill="#F8F1B8"/>
-          <!-- Зіниця лівого ока -->
-          <ellipse cx="78" cy="116" rx="8.5" ry="13.5" transform="rotate(-22 78 116)" fill="#315261"/>
-          <!-- Велике праве око (зовнішній овал) -->
-          <ellipse cx="131" cy="116" rx="16" ry="23" transform="rotate(20 131 116)" fill="#F8F1B8"/>
-          <!-- Зіниця правого ока -->
-          <ellipse cx="130" cy="115" rx="8.5" ry="13.5" transform="rotate(18 130 115)" fill="#315261"/>
-          <!-- Маленький носик -->
-          <ellipse cx="104" cy="123" rx="5.5" ry="3.6" fill="#F8F1B8"/>
-        </svg>
-        <div class="splash-greeting">привіт від нані!</div>
+  <!-- ЕКРАН ПРИВІТАННЯ ТА КОДУ ДОСТУПУ -->
+  <div id="gateScreen" onclick="handleGateTap()">
+    <div class="gate-stage">
+      <div class="welcome-box" id="welcomeBox">
+        <div class="gate-badge">Підготовка · 90 питань</div>
+        <div class="cat-wrap">
+          <div class="pixel-bubble" id="pixelBubble">Введи код, щоб відкрити матеріали!</div>
+          <div class="cat-mover" id="catMover">
+            <svg class="nani-cat" width="106" height="106" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M56 130 L34 142" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M62 137 L44 150" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M69 143 L56 156" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M132 143 L140 158" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M140 138 L151 154" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M148 132 L162 148" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M52 106 C47 72 52 38 68 35 C83 32 92 56 96 67 C101 68 106 67 111 65 C119 47 132 30 146 34 C161 38 162 76 157 107 C152 138 128 153 102 153 C73 153 56 135 52 106 Z" fill="#315261"/>
+              <path d="M61 81 C58 63 61 48 69 47 C77 46 83 61 84 77 C84 85 78 89 71 89 C65 89 62 86 61 81 Z" fill="#F8F1B8"/>
+              <path d="M123 76 C126 60 134 45 142 47 C150 49 150 65 146 82 C144 88 138 91 131 90 C125 89 122 83 123 76 Z" fill="#F8F1B8"/>
+              <ellipse cx="77" cy="117" rx="16" ry="23" transform="rotate(-24 77 117)" fill="#F8F1B8"/>
+              <ellipse cx="78" cy="116" rx="8.5" ry="13.5" transform="rotate(-22 78 116)" fill="#315261"/>
+              <ellipse cx="131" cy="116" rx="16" ry="23" transform="rotate(20 131 116)" fill="#F8F1B8"/>
+              <ellipse cx="130" cy="115" rx="8.5" ry="13.5" transform="rotate(18 130 115)" fill="#315261"/>
+              <ellipse cx="104" cy="123" rx="5.5" ry="3.6" fill="#F8F1B8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="splash-greeting" id="greetingText">привіт від нані!</div>
+        <div class="splash-sub" id="tapHint">(натисніть на екран)</div>
       </div>
-      <div class="splash-sub">(натисніть на екран)</div>
+
+      <div class="code-panel" id="codePanel" onclick="event.stopPropagation()">
+        <div class="code-title">Введіть 4-значний код доступу</div>
+        <div class="pin-slots" id="pinSlots">
+          <div class="pin-slot" id="slot-0"></div>
+          <div class="pin-slot" id="slot-1"></div>
+          <div class="pin-slot" id="slot-2"></div>
+          <div class="pin-slot" id="slot-3"></div>
+        </div>
+        <div class="code-error" id="codeError"></div>
+        <div class="keypad" id="keypad"></div>
+      </div>
     </div>
   </div>
 
@@ -560,6 +747,8 @@
   </div>
 
   <script>
+    const ACCESS_CODE = "6754";
+
     // Масив на 90 питань: усередині поля пусті для подальшого наповнення текстом
     const questionsData = Array.from({ length: 90 }, (_, index) => ({
       num: index + 1,
@@ -571,17 +760,115 @@
       easy: ""
     }));
 
-    const splashScreen = document.getElementById("splashScreen");
+    const gateScreen = document.getElementById("gateScreen");
+    const welcomeBox = document.getElementById("welcomeBox");
+    const catMover = document.getElementById("catMover");
+    const pixelBubble = document.getElementById("pixelBubble");
+    const greetingText = document.getElementById("greetingText");
+    const tapHint = document.getElementById("tapHint");
+    const codePanel = document.getElementById("codePanel");
+    const codeError = document.getElementById("codeError");
+    const keypadEl = document.getElementById("keypad");
+
     const listView = document.getElementById("listView");
     const detailScreen = document.getElementById("detailScreen");
     const questionsListEl = document.getElementById("questionsList");
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
 
-    let activeTab = 1; // За замовчуванням "Письмово"
+    let gateStep = 0; // 0: привітання, 1: рух вліво + бульбашка + вікно коду
+    let enteredPin = "";
+    let activeTab = 1;
 
-    function dismissSplash() {
-      splashScreen.classList.add("hidden");
+    // Векторні цифри 0-9 у стилі сегментного/піксельного шрифту
+    function getDigitSvg(digit) {
+      const paths = {
+        "1": "M20 7 L23 10 L23 23 L20 26 L17 23 L17 10 Z M20 29 L23 32 L23 45 L20 48 L17 45 L17 32 Z",
+        "2": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M29 11 L32 14 L32 24 L29 26 L26 24 L26 14 Z M12 25 L28 25 L31 27.5 L28 30 L12 30 L9 27.5 Z M11 29 L14 32 L14 42 L11 45 L8 42 L8 32 Z M12 43 L28 43 L31 46 L28 49 L12 49 L9 46 Z",
+        "3": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M29 11 L32 14 L32 24 L29 26 L26 24 L26 14 Z M12 25 L28 25 L31 27.5 L28 30 L12 30 L9 27.5 Z M29 29 L32 32 L32 42 L29 45 L26 42 L26 32 Z M12 43 L28 43 L31 46 L28 49 L12 49 L9 46 Z",
+        "4": "M11 11 L14 14 L14 24 L11 26 L8 24 L8 14 Z M29 11 L32 14 L32 24 L29 26 L26 24 L26 14 Z M12 25 L28 25 L31 27.5 L28 30 L12 30 L9 27.5 Z M29 29 L32 32 L32 45 L29 48 L26 45 L26 32 Z",
+        "5": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M11 11 L14 14 L14 24 L11 26 L8 24 L8 14 Z M12 25 L28 25 L31 27.5 L28 30 L12 30 L9 27.5 Z M29 29 L32 32 L32 42 L29 45 L26 42 L26 32 Z M12 43 L28 43 L31 46 L28 49 L12 49 L9 46 Z",
+        "6": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M11 11 L14 14 L14 24 L11 26 L8 24 L8 14 Z M12 25 L28 25 L31 27.5 L28 30 L12 30 L9 27.5 Z M11 29 L14 32 L14 42 L11 45 L8 42 L8 32 Z M29 29 L32 32 L32 42 L29 45 L26 42 L26 32 Z M12 43 L28 43 L31 46 L28 49 L12 49 L9 46 Z",
+        "7": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M29 11 L32 14 L32 24 L29 26 L26 24 L26 14 Z M29 29 L32 32 L32 45 L29 48 L26 45 L26 32 Z",
+        "8": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M11 11 L14 14 L14 24 L11 26 L8 24 L8 14 Z M29 11 L32 14 L32 24 L29 26 L26 24 L26 14 Z M12 25 L28 25 L31 27.5 L28 30 L12 30 L9 27.5 Z M11 29 L14 32 L14 42 L11 45 L8 42 L8 32 Z M29 29 L32 32 L32 42 L29 45 L26 42 L26 32 Z M12 43 L28 43 L31 46 L28 49 L12 49 L9 46 Z",
+        "9": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M11 11 L14 14 L14 24 L11 26 L8 24 L8 14 Z M29 11 L32 14 L32 24 L29 26 L26 24 L26 14 Z M12 25 L28 25 L31 27.5 L28 30 L12 30 L9 27.5 Z M29 29 L32 32 L32 42 L29 45 L26 42 L26 32 Z M12 43 L28 43 L31 46 L28 49 L12 49 L9 46 Z",
+        "0": "M12 6 L28 6 L31 9 L28 12 L12 12 L9 9 Z M11 11 L14 14 L14 24 L11 26 L8 24 L8 14 Z M29 11 L32 14 L32 24 L29 26 L26 24 L26 14 Z M11 29 L14 32 L14 42 L11 45 L8 42 L8 32 Z M29 29 L32 32 L32 42 L29 45 L26 42 L26 32 Z M12 43 L28 43 L31 46 L28 49 L12 49 L9 46 Z"
+      };
+      return `<svg width="22" height="32" viewBox="0 0 40 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="${paths[digit]}" fill="#1A1A1A"/></svg>`;
+    }
+
+    function buildKeypad() {
+      const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "←", "0", "ОК"];
+      keypadEl.innerHTML = keys.map(k => {
+        if (k === "←") {
+          return `<button class="key-btn key-action" type="button" onclick="backspacePin()">←</button>`;
+        }
+        if (k === "ОК") {
+          return `<button class="key-btn key-action ok" type="button" onclick="verifyPin()">ОК</button>`;
+        }
+        return `<button class="key-btn" type="button" onclick="pressDigit('${k}')" aria-label="Цифра ${k}">${getDigitSvg(k)}</button>`;
+      }).join("");
+    }
+
+    function renderPinSlots(isError = false) {
+      for (let i = 0; i < 4; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        slot.className = "pin-slot";
+        if (isError) {
+          slot.classList.add("error");
+          slot.innerHTML = "";
+        } else if (i < enteredPin.length) {
+          slot.classList.add("filled");
+          slot.innerHTML = getDigitSvg(enteredPin[i]);
+        } else {
+          slot.innerHTML = "";
+        }
+      }
+    }
+
+    function handleGateTap() {
+      if (gateStep !== 0) return;
+      gateStep = 1;
+      gateScreen.classList.add("code-mode");
+      catMover.classList.add("moved-left");
+      pixelBubble.classList.add("visible");
+      greetingText.style.display = "none";
+      tapHint.style.display = "none";
+      welcomeBox.style.padding = "18px 20px 14px";
+
+      setTimeout(() => {
+        codePanel.classList.add("visible");
+      }, 240);
+    }
+
+    function pressDigit(d) {
+      if (enteredPin.length >= 4) return;
+      codeError.textContent = "";
+      enteredPin += d;
+      renderPinSlots(false);
+      if (enteredPin.length === 4) {
+        setTimeout(verifyPin, 140);
+      }
+    }
+
+    function backspacePin() {
+      codeError.textContent = "";
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinSlots(false);
+    }
+
+    function verifyPin() {
+      if (enteredPin === ACCESS_CODE) {
+        codeError.textContent = "";
+        gateScreen.classList.add("unlocked");
+      } else {
+        codeError.textContent = "Невірний код. Спробуйте ще раз.";
+        renderPinSlots(true);
+        setTimeout(() => {
+          enteredPin = "";
+          renderPinSlots(false);
+        }, 450);
+      }
     }
 
     function renderList(filter = "") {
@@ -715,6 +1002,8 @@
       searchInput.focus();
     });
 
+    buildKeypad();
+    renderPinSlots(false);
     renderList();
   </script>
 </body>
