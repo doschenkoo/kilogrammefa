@@ -3,27 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Філософія — Екзамен КНУ</title>
+  <title>Філософія — 90 питань</title>
   <style>
     :root {
-      /* Можеш покласти свою картинку поруч як bg.jpg і замінити градієнт на: url('./bg.jpg') center/cover no-repeat fixed */
-      --bg-image:
-        radial-gradient(circle at 38% 12%, rgba(247, 207, 219, 0.75) 0%, rgba(247, 207, 219, 0) 45%),
-        radial-gradient(circle at 72% 34%, rgba(196, 224, 212, 0.7) 0%, rgba(196, 224, 212, 0) 50%),
-        linear-gradient(180deg, #f8e3ea 0%, #eef5ef 42%, #dcebe0 100%);
-
-      --surface: rgba(255, 255, 255, 0.82);
-      --surface-solid: rgba(255, 255, 255, 0.92);
-      --surface-soft: rgba(246, 250, 247, 0.85);
-      --border: rgba(120, 145, 132, 0.24);
-      --shadow: 0 8px 24px rgba(58, 78, 68, 0.07);
-
-      --text: #2c3531;
-      --muted: #66736d;
-      --sage: #7ea892;
-      --sage-dark: #57826c;
-      --sage-soft: rgba(126, 168, 146, 0.22);
-      --rose-soft: rgba(235, 192, 206, 0.32);
+      --ivory: #F3EBDE;
+      --ivory-card: #FAF6F0;
+      --ivory-soft: #EDE3D3;
+      --teal: #42979A;
+      --teal-dark: #2E7275;
+      --teal-soft: rgba(66, 151, 154, 0.16);
+      --rose: #C86D8B;
+      --rose-soft: rgba(200, 109, 139, 0.16);
+      --text: #2A3536;
+      --muted: #677778;
+      --border: rgba(66, 151, 154, 0.24);
+      --shadow: 0 6px 18px rgba(42, 53, 54, 0.06);
     }
 
     * {
@@ -36,37 +30,118 @@
     html, body {
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--ivory);
       color: var(--text);
-      line-height: 1.55;
-      background: var(--bg-image);
-      background-attachment: fixed;
+      line-height: 1.5;
     }
 
-    /* Головний екран зі списком питань */
+    /* Привітальний екран (Splash) */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px 90px;
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    #splashScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .splash-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .splash-greeting {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .splash-sub {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .splash-waves {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 120px;
+      pointer-events: none;
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(16deg); }
+      50% { transform: rotate(-10deg); }
+      75% { transform: rotate(14deg); }
+    }
+
+    .waving-paw {
+      transform-origin: 72px 54px;
+      animation: waveHand 1.7s ease-in-out infinite;
+    }
+
+    /* Головний список */
     #listView {
       max-width: 720px;
       margin: 0 auto;
-      padding: 14px 14px 48px;
+      padding: 12px 14px 48px;
     }
 
-    .search-panel {
+    .sticky-header {
       position: sticky;
-      top: 10px;
+      top: 8px;
       z-index: 20;
-      background: var(--surface-solid);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--ivory-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 10px 12px;
+      padding: 10px 12px 12px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
 
-    .search-row {
+    .search-box {
       display: flex;
       align-items: center;
       gap: 8px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
     }
 
     input[type="text"] {
@@ -75,69 +150,94 @@
       background: transparent;
       color: var(--text);
       font-size: 15px;
-      padding: 6px 8px;
+      padding: 6px 4px;
       outline: none;
     }
 
     input[type="text"]::placeholder {
-      color: #7c8882;
+      color: var(--muted);
     }
 
     .clear-btn {
-      width: 28px;
-      height: 28px;
+      border: none;
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .jump-circles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .jump-circles::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jump-circle {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.75);
-      color: var(--muted);
-      font-size: 13px;
+      border: 1.5px solid var(--teal);
+      background: var(--ivory);
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .hint-bar {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
+    .jump-circle:hover,
+    .jump-circle:active {
+      background: var(--teal);
+      color: #ffffff;
     }
 
     .questions-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .q-card {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+    .q-row {
+      background: var(--ivory-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 15px;
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease;
+      scroll-margin-top: 118px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
 
-    .q-card:active {
+    .q-row:active {
       transform: scale(0.99);
-      background: var(--surface-solid);
+      border-color: var(--rose);
     }
 
-    .q-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--sage);
+    .q-num-pill {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: var(--teal);
       color: #ffffff;
       font-weight: 700;
       font-size: 13px;
@@ -147,721 +247,452 @@
       flex-shrink: 0;
     }
 
-    .q-card-title {
-      font-size: 15px;
+    .q-row-title {
+      font-size: 14.5px;
       font-weight: 600;
-      color: var(--text);
-    }
-
-    .no-results {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 20px;
-      text-align: center;
-      color: var(--muted);
-      box-shadow: var(--shadow);
-    }
-
-    /* Повноекранний перегляд питання */
-    #detailView {
-      display: none;
-      min-height: 100vh;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 28px;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    #detailView.open {
-      display: flex;
-    }
-
-    .top-bar {
-      background: var(--surface-solid);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .back-btn {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.25;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .back-btn:active {
-      background: var(--sage-soft);
-    }
-
-    .detail-title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.3;
       color: var(--text);
       flex: 1;
     }
 
-    .detail-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--sage);
-      color: #fff;
+    .q-row-arrow {
+      color: var(--rose);
       font-weight: 700;
       font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .empty-search {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Повноекранний режим питання */
+    #detailScreen {
+      display: none;
+      min-height: 100vh;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #detailScreen.open {
+      display: flex;
+    }
+
+    .detail-top {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .exit-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    /* Вкладки */
-    .tabs-bar {
-      background: var(--surface-solid);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
+    .detail-heading {
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .detail-badge {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--teal);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-tabs {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      display: flex;
       gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
       box-shadow: var(--shadow);
     }
 
-    .tabs-bar::-webkit-scrollbar {
+    .detail-tabs::-webkit-scrollbar {
       display: none;
     }
 
-    .tab-btn {
+    .d-tab {
       flex: 1;
       min-width: max-content;
       border: none;
       background: transparent;
-      color: var(--text);
+      color: var(--muted);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 8px 10px;
-      border-radius: 11px;
+      border-radius: 10px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .tab-btn.active {
-      background: var(--sage-soft);
-      color: var(--sage-dark);
+    .d-tab.active {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
       font-weight: 700;
     }
 
-    /* Основна картка контенту на весь доступний екран */
-    .content-card {
+    .detail-body {
       flex: 1;
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--ivory-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 18px 22px;
+      border-radius: 18px;
+      padding: 18px;
       box-shadow: var(--shadow);
       touch-action: pan-y;
       display: flex;
       flex-direction: column;
     }
 
-    .slide {
+    .pane {
       display: none;
-      animation: fadeSlide 0.18s ease;
     }
 
-    .slide.active {
+    .pane.active {
       display: block;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0.35; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .slide-written p {
-      margin-bottom: 14px;
-      font-size: 15.5px;
-      color: var(--text);
-    }
-
-    .slide-written p:last-child {
-      margin-bottom: 0;
-    }
-
-    .slide-written b,
-    .slide-thesis b,
-    .term-word {
-      color: var(--sage-dark);
-    }
-
-    .quote-box {
+    .placeholder-box {
+      border: 1.5px dashed rgba(200, 109, 139, 0.45);
       background: var(--rose-soft);
-      border-left: 3px solid #c9899e;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 20px 16px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .quote-author {
+    .placeholder-label {
+      font-size: 12px;
       font-weight: 700;
-      font-size: 13.5px;
-      color: #6e4654;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--rose);
       margin-bottom: 6px;
     }
 
-    .quote-text {
-      font-style: italic;
-      font-size: 15.5px;
-      color: var(--text);
-    }
-
-    .quote-tip {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .slide-thesis ul {
-      padding-left: 18px;
-    }
-
-    .slide-thesis li {
-      margin-bottom: 12px;
-      font-size: 15px;
-    }
-
-    .slide-thesis li::marker {
-      color: var(--sage-dark);
-      font-weight: 700;
-    }
-
-    .term-item {
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 14.5px;
-    }
-
-    .term-item:first-child { padding-top: 0; }
-    .term-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .easy-tag {
-      display: inline-block;
-      background: var(--sage-soft);
-      color: var(--sage-dark);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .easy-text {
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    /* Нижня панель свайпу та кнопки вперед */
-    .bottom-bar {
+    .detail-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 2px;
+      gap: 10px;
     }
 
-    .swipe-hint {
+    .footer-note {
       flex: 1;
-      background: var(--surface-solid);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: var(--ivory-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px 14px;
+      border-radius: 12px;
+      padding: 9px 12px;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
-      box-shadow: var(--shadow);
     }
 
-    .next-tab-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+    .nav-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text);
-      font-size: 18px;
+      background: var(--ivory-card);
+      color: var(--teal-dark);
+      font-size: 17px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow);
       flex-shrink: 0;
-    }
-
-    .next-tab-btn:active {
-      background: var(--sage-soft);
     }
   </style>
 </head>
 <body>
 
-  <!-- ЕКРАН 1: СПИСОК ПИТАНЬ -->
+  <!-- ПРИВІТАЛЬНИЙ ЕКРАН -->
+  <div id="splashScreen" onclick="dismissSplash()">
+    <div class="splash-badge">Екзаменаційна шпаргалка · 90 питань</div>
+    <div class="splash-hero">
+      <div class="splash-greeting">привіт від нані!</div>
+      <!-- Векторне звірятко (котик), яке маше лапкою -->
+      <svg width="86" height="86" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="46" cy="52" r="32" fill="#EDE3D3" />
+        <!-- Вушка -->
+        <path d="M24 36L20 15L38 26Z" fill="#C86D8B" />
+        <path d="M26 33L24 20L34 27Z" fill="#FAF6F0" />
+        <path d="M62 28L76 14L72 36Z" fill="#42979A" />
+        <path d="M63 29L72 20L69 33Z" fill="#FAF6F0" />
+        <!-- Голова та тулуб -->
+        <ellipse cx="46" cy="54" rx="22" ry="19" fill="#FAF6F0" stroke="#2A3536" stroke-width="2.4" />
+        <path d="M28 71C28 63 36 59 46 59C56 59 64 63 64 71V80H28V71Z" fill="#FAF6F0" stroke="#2A3536" stroke-width="2.4" />
+        <!-- Очі, носик, вусики -->
+        <circle cx="39" cy="52" r="2.6" fill="#2A3536" />
+        <circle cx="53" cy="52" r="2.6" fill="#2A3536" />
+        <polygon points="46,55 43.5,58 48.5,58" fill="#C86D8B" />
+        <path d="M42 60.5C43.5 62.5 45.2 62.5 46 60.5C46.8 62.5 48.5 62.5 50 60.5" stroke="#2A3536" stroke-width="2" stroke-linecap="round" />
+        <line x1="27" y1="53" x2="34" y2="54" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="27" y1="58" x2="34" y2="57.5" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="58" y1="54" x2="65" y2="53" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="58" y1="57.5" x2="65" y2="58" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
+        <!-- Лапка, що маше -->
+        <g class="waving-paw">
+          <path d="M62 64C70 57 78 46 82 37C83.5 34 88 36 86.5 40C83 49 75 60 66 69Z" fill="#42979A" stroke="#2A3536" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="84.5" cy="38.5" r="4.2" fill="#C86D8B" stroke="#2A3536" stroke-width="2" />
+        </g>
+      </svg>
+    </div>
+    <div class="splash-sub">(натисніть на екран)</div>
+
+    <svg class="splash-waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,78 C320,145 560,15 920,75 C1150,112 1310,60 1440,42 L1440,160 L0,160 Z" fill="#C86D8B" fill-opacity="0.28" />
+      <path d="M0,104 C280,55 640,148 1020,92 C1220,62 1340,86 1440,100 L1440,160 L0,160 Z" fill="#42979A" fill-opacity="0.34" />
+    </svg>
+  </div>
+
+  <!-- ЕКРАН СПИСКУ 90 ПИТАНЬ -->
   <div id="listView">
-    <div class="search-panel">
-      <div class="search-row">
-        <input type="text" id="searchInput" placeholder="Введи № питання або слово (напр. 4, Кант, буття)..." autocomplete="off">
-        <button class="clear-btn" id="clearBtn" title="Очистити">✕</button>
+    <div class="sticky-header">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Пошук за номером або назвою питання..." autocomplete="off">
+        <button class="clear-btn" id="clearBtn">Очистити</button>
       </div>
-      <div class="hint-bar">⬅️ свайп вліво: цитата | свайп вправо: тези ➡️ терміни ➡️ простою мовою</div>
+      <div class="jump-circles" aria-label="Швидкий перехід до десятків">
+        <button class="jump-circle" onclick="jumpToQuestion(10)">10</button>
+        <button class="jump-circle" onclick="jumpToQuestion(20)">20</button>
+        <button class="jump-circle" onclick="jumpToQuestion(30)">30</button>
+        <button class="jump-circle" onclick="jumpToQuestion(40)">40</button>
+        <button class="jump-circle" onclick="jumpToQuestion(50)">50</button>
+        <button class="jump-circle" onclick="jumpToQuestion(60)">60</button>
+        <button class="jump-circle" onclick="jumpToQuestion(70)">70</button>
+        <button class="jump-circle" onclick="jumpToQuestion(80)">80</button>
+        <button class="jump-circle" onclick="jumpToQuestion(90)">90</button>
+      </div>
     </div>
 
     <div class="questions-list" id="questionsList"></div>
   </div>
 
-  <!-- ЕКРАН 2: ПОВНОЕКРАННЕ ПИТАННЯ -->
-  <div id="detailView">
-    <div class="top-bar">
-      <button class="back-btn" id="backBtn" onclick="closeQuestion()">
-        <span>←</span>
-        <span>Назад<br>До списку</span>
-      </button>
-      <div class="detail-title" id="detailTitle"></div>
-      <div class="detail-num" id="detailNum"></div>
+  <!-- ПОВНОЕКРАННИЙ ЕКРАН ПИТАННЯ -->
+  <div id="detailScreen">
+    <div class="detail-top">
+      <button class="exit-arrow-btn" onclick="closeQuestion()" title="Вийти до списку" aria-label="Вийти до списку">←</button>
+      <div class="detail-heading" id="detailHeading"></div>
+      <div class="detail-badge" id="detailBadge"></div>
     </div>
 
-    <div class="tabs-bar" id="tabsBar">
-      <button class="tab-btn" data-tab="0" onclick="selectTab(0)">💬 Цитата</button>
-      <button class="tab-btn" data-tab="1" onclick="selectTab(1)">📝 Письмово</button>
-      <button class="tab-btn" data-tab="2" onclick="selectTab(2)">🎯 Тезисно</button>
-      <button class="tab-btn" data-tab="3" onclick="selectTab(3)">📖 Терміни</button>
-      <button class="tab-btn" data-tab="4" onclick="selectTab(4)">💡 Просто</button>
+    <div class="detail-tabs">
+      <button class="d-tab" data-idx="0" onclick="setTab(0)">Цитата</button>
+      <button class="d-tab" data-idx="1" onclick="setTab(1)">Письмово</button>
+      <button class="d-tab" data-idx="2" onclick="setTab(2)">Тезисно</button>
+      <button class="d-tab" data-idx="3" onclick="setTab(3)">Терміни</button>
+      <button class="d-tab" data-idx="4" onclick="setTab(4)">Просто</button>
     </div>
 
-    <div class="content-card" id="contentCard"
-         ontouchstart="handleTouchStart(event)"
-         ontouchend="handleTouchEnd(event)">
-      <div class="slide" id="slide-0"></div>
-      <div class="slide slide-written" id="slide-1"></div>
-      <div class="slide slide-thesis" id="slide-2"></div>
-      <div class="slide" id="slide-3"></div>
-      <div class="slide" id="slide-4"></div>
+    <div class="detail-body" id="detailBody" ontouchstart="onTouchStart(event)" ontouchend="onTouchEnd(event)">
+      <div class="pane" id="pane-0"></div>
+      <div class="pane" id="pane-1"></div>
+      <div class="pane" id="pane-2"></div>
+      <div class="pane" id="pane-3"></div>
+      <div class="pane" id="pane-4"></div>
     </div>
 
-    <div class="bottom-bar">
-      <div class="swipe-hint">swipe ⬅️ ➡️ для переходу між вкладками</div>
-      <button class="next-tab-btn" id="nextTabBtn" onclick="nextTab()" title="Наступна вкладка">→</button>
+    <div class="detail-footer">
+      <button class="nav-arrow-btn" onclick="prevTab()" title="Попередня вкладка" aria-label="Попередня вкладка">←</button>
+      <div class="footer-note">Свайп вліво або вправо для перемикання вкладок</div>
+      <button class="nav-arrow-btn" onclick="nextTab()" title="Наступна вкладка" aria-label="Наступна вкладка">→</button>
     </div>
   </div>
 
   <script>
-    const questionsData = [
-      {
-        num: 1,
-        title: "Гуманістичний зміст та соціокультурна зумовленість філософії",
-        quote: {
-          author: "Іммануїл Кант",
-          text: "«Дій так, щоб ти завжди ставився до людства і в своїй особі, і в особі кожної іншої людини як до мети, і ніколи — лише як до засобу».",
-          tip: "Скажи на іспиті: «Як зазначав І. Кант у своєму категоричному імперативі, людина є найвищою самоцінністю, що і становить ядро гуманістичного змісту філософії»."
-        },
-        written: [
-          "Філософія як форма суспільної свідомості має глибоку <b>соціокультурну зумовленість</b>: вона виникає не у вакуумі, а на певному етапі розвитку суспільства (поділ праці, поява полісів, писемності та вільного часу для рефлексії). Кожна історична епоха формує власне проблемне поле: Античність осмислювала Космос, Середньовіччя — Бога, Відродження — людину, Новий час — науковий метод.",
-          "<b>Гуманістичний зміст філософії</b> полягає в тому, що в центрі її уваги завжди стоїть людина, її гідність, свобода, пошук сенсу життя та самореалізація. Філософія формує критичне мислення, допомагаючи особистості вийти за межі сліпого слідування традиції та сформувати власну життєву позицію."
-        ],
-        thesis: [
-          "<b>Соціокультурна зумовленість:</b> філософія — це «епоха, схоплена в думці» (Гегель); вона залежить від культури, науки та криз свого часу.",
-          "<b>Умови виникнення:</b> поділ фізичної та розумової праці, демократія полісу, криза міфу.",
-          "<b>Гуманізм філософії:</b> людина — найвища цінність; філософія вчить мислити критично, бути вільним і відповідальним."
-        ],
-        terms: [
-          { word: "Філософія", def: "почуття, усвідомлення, теоретично-практичне означення сутності, сенсу й цінностей всього сущого." },
-          { word: "Гуманізм", def: "імператив культури, який вимагає ставлення до людини як до найвищої цінності." },
-          { word: "Рефлексія", def: "осмислене відображення людиною світу в думках, здатність до самопізнання." },
-          { word: "Життєва позиція", def: "вихідна точка, з якої розпочинається індивідуально-суспільна діяльність людини." }
-        ],
-        easy: "Філософія не падає з неба — вона з'являється тоді, коли в людей з'являється вільний час подумати, а теми її роздумів залежать від того, що болить суспільству зараз (війна, наука чи релігія). А гуманізм означає, що головний герой будь-якої філософії — це жива людина з її правами та пошуком сенсу."
-      },
-      {
-        num: 2,
-        title: "Філософське мислення та його специфіка",
-        quote: {
-          author: "Рене Декарт",
-          text: "«Я мислю, отже, я існую» (Cogito, ergo sum).",
-          tip: "Скажи на іспиті: «За Декартом, радикальний сумнів є початком філософського мислення: ми можемо сумніватися в усьому, крім самого факту нашого мислення»."
-        },
-        written: [
-          "<b>Філософське мислення</b> — це теоретично-рефлексивний спосіб осягнення граничних підстав буття, світу та місця людини в ньому. На відміну від буденного мислення (яке спирається на здоровий глузд і звички) та конкретних наук (які досліджують окремі фрагменти реальності), філософія прагне до <b>цілісного</b> охоплення дійсності.",
-          "<b>Категоріальність і критичність мислення:</b> філософія оперує найзагальнішими поняттями (категоріями — буття, матерія, дух, істина, свобода), які дозволяють осмислити світ як єдине ціле. Критичність означає відмову від сліпої догматики, схильність до саморефлексії та перевірки вихідних припущень, а також ціннісно-світоглядну спрямованість."
-        ],
-        thesis: [
-          "<b>Граничність питань:</b> ставить вічні питання (що є добро, істина, сенс життя), на які немає експериментальної відповіді.",
-          "<b>Категоріальність і цілісність:</b> мислить найширшими категоріями, охоплюючи світ як єдине ціле.",
-          "<b>Критичність (рефлексивність):</b> ставить під сумнів будь-які догми та стереотипи."
-        ],
-        terms: [
-          { word: "Категорії філософії", def: "форми абстрактного мислення, що відображають найзагальніші характеристики буття." },
-          { word: "Вільнодумство", def: "визнання права людини на свободу мислення та критичне ставлення до порядків." },
-          { word: "Діалог", def: "метод пізнання істини за допомогою питань і методичного знаходження відповідей." }
-        ],
-        easy: "Звичайне мислення питає: «Скільки коштує хліб?». Наукове питає: «Як спекти хліб і яка в нього калорійність?». А філософське питає: «Що таке справедливість, чому одні мають хліб, а інші ні, і чим людина відрізняється від тварини, яка просто їсть?»."
-      },
-      {
-        num: 3,
-        title: "Об'єкт і предмет філософії",
-        quote: {
-          author: "Арістотель",
-          text: "«Є наука, яка досліджує суще як таке і те, що йому притаманне саме по собі».",
-          tip: "Скажи на іспиті: «Ще Арістотель визначив предмет філософії («першої філософії») як дослідження першопочатків і першопричин усього сущого»."
-        },
-        written: [
-          "<b>Об’єкт філософії</b> — це вся об’єктивна та суб’єктивна реальність у її цілісності, тобто світ загалом (природа, суспільство, духовний світ) та людина в ньому. За об’єктом філософія збігається з усім комплексом інших наук.",
-          "<b>Предмет філософії</b> — це той специфічний зріз, під яким вона вивчає об’єкт: найзагальніші закони розвитку буття, першооснови світу, сутність людини, пізнання та цінностей у системі відношень <b>«людина — світ»</b>. Коло вічних проблем філософії охоплює онтологічні, гносеологічні, антропологічні та аксіологічні питання."
-        ],
-        thesis: [
-          "<b>Об'єкт:</b> увесь світ загалом (природа, соціум, мислення) у його єдності.",
-          "<b>Предмет:</b> система відношень «людина — світ», найзагальніші принципи буття, пізнання та цінностей.",
-          "<b>Відмінність від наук:</b> науки вивчають частини світу, філософія — зв'язок усього з усім."
-        ],
-        terms: [
-          { word: "Об'єктивна реальність", def: "те, що існує незалежно від волі й свідомості людини." },
-          { word: "Суще", def: "предметність як така; усе, що є, було або може стати певним предметним «що»." },
-          { word: "Буття", def: "категорія для позначення існування, реальності всього сущого." }
-        ],
-        easy: "Об'єкт — це величезний пиріг (увесь Всесвіт і ми в ньому). Інші науки беруть по шматочку: фізика вивчає тісто, хімія — начинку. А предмет філософії — зрозуміти рецепт усього пирога загалом і навіщо ми його їмо."
-      },
-      {
-        num: 4,
-        title: "Історичні форми постановки основного питання філософії",
-        quote: {
-          author: "Альбер Камю",
-          text: "«Є лише одна по-справжньому серйозна філософська проблема — проблема самогубства. Вирішити, чи варте життя того, щоб його прожити, — означає відповісти на фундаментальне питання філософії».",
-          tip: "Скажи на іспиті: «Якщо в класиці основне питання стосувалося матерії та духу, то в екзистенціалізмі ХХ ст., за А. Камю, основним стає питання сенсу існування та свободи»."
-        },
-        written: [
-          "<b>Основне питання філософії</b> — це проблема відношення мислення до буття, духу до матерії. У класичній постановці воно має два боки: <b>онтологічний</b> (що є первинним — матерія чи свідомість? Матеріалізм vs ідеалізм, монізм vs дуалізм) та <b>гносеологічний</b> (чи пізнаваний світ? Оптимізм, скептицизм, агностицизм).",
-          "Історично основне питання трансформувалося: в <b>Античності</b> це питання першооснови (архе) Космосу; у <b>Середньовіччі</b> — співвідношення віри і розуму, Бога і людини; у <b>Новий час</b> — пошук достовірного методу пізнання; у <b>сучасній філософії</b> на перший план виходить проблема людської свободи, вибору та сенсу існування."
-        ],
-        thesis: [
-          "<b>Класична форма (2 боки):</b> 1) Що первинне: матерія чи свідомість (матеріалізм vs ідеалізм)? 2) Чи пізнаваний світ (гносеологічний оптимізм vs агностицизм)?",
-          "<b>Історична еволюція:</b> Античність — першооснова світу; Середньовіччя — віра і розум; Новий час — метод пізнання.",
-          "<b>Сучасність (ХХ–ХХІ ст.):</b> головне питання — свобода людини, її вибір, моральна відповідальність і сенс буття."
-        ],
-        terms: [
-          { word: "Дуалізм", def: "філософський принцип, що виходить із визначення подвійності першоначал світу (матерії і духу)." },
-          { word: "Матерія", def: "філософська категорія для позначення об'єктивної реальності, незалежної від свідомості." },
-          { word: "Свідомість", def: "властивий людині спосіб осмисленого відношення до світу через систему знань і цінностей." }
-        ],
-        easy: "Головне питання філософії — «Що було спочатку: курка чи яйце?», тільки в масштабі Всесвіту: що первинне — фізичний світ (матерія) чи ідея/Бог/розум (свідомість)? І другий момент: чи здатні ми взагалі зрозуміти цей світ до кінця?"
-      },
-      {
-        num: 5,
-        title: "Рівні та підсистеми філософського знання",
-        quote: {
-          author: "Іммануїл Кант",
-          text: "«Сфера філософії зводиться до таких питань: 1. Що я можу знати? 2. Що я повинен робити? 3. На що я можу сподіватися? 4. Що таке людина?».",
-          tip: "Скажи на іспиті: «І. Кант фактично окреслив головні підсистеми філософії: гносеологію, етику, філософію релігії та філософську антропологію»."
-        },
-        written: [
-          "Філософське знання функціонує на трьох взаємопов’язаних рівнях: <b>світоглядному</b> (формування цілісної картини світу та життєвих орієнтирів), <b>теоретичному</b> (розробка категоріального апарату та концепцій) та <b>методологічному</b> (створення принципів і способів пізнання для інших наук).",
-          "Структурно філософія поділяється на фундаментальні <b>підсистеми (розділи)</b>: <b>онтологія</b> (вчення про буття), <b>гносеологія</b> та <b>епістемологія</b> (теорія пізнання та наукового знання), <b>аксіологія</b> (вчення про цінності), <b>філософська антропологія</b> (вчення про людину), <b>етика</b> (мораль), <b>естетика</b> (прекрасне), <b>логіка</b> (закони мислення), <b>соціальна філософія</b>, <b>філософія історії</b>, <b>філософія мови</b> та <b>історія філософії</b>."
-        ],
-        thesis: [
-          "<b>3 рівні:</b> світоглядний (орієнтири), теоретичний (теорії й категорії), методологічний (методи для наук).",
-          "<b>Ядро дисциплін:</b> онтологія (буття), гносеологія (пізнання), антропологія (людина), аксіологія (цінності).",
-          "<b>Практичні та суміжні розділи:</b> етика, естетика, логіка, соціальна філософія, філософія історії, економіки, політики, культури."
-        ],
-        terms: [
-          { word: "Онтологія", def: "вчення про буття, його першооснови та фундаментальні принципи." },
-          { word: "Гносеологія", def: "галузь філософії, що вивчає сутність, можливості та засоби пізнання." },
-          { word: "Епістемологія", def: "галузь філософії, що досліджує розвиток наукового знання у його соціокультурних вимірах." },
-          { word: "Філософська антропологія", def: "розділ філософії, що вивчає сутність людського буття та індивідуальності." }
-        ],
-        easy: "Філософія — це як великий університет із різними факультетами. Онтологія вивчає, що існує; гносеологія — як ми це дізнаємося; етика — як поводитися по-людськи; естетика — що таке краса; а логіка стежить, щоб ми не верзли дурниць."
-      },
-      {
-        num: 6,
-        title: "Поняття світогляду та його структура",
-        quote: {
-          author: "Карл Ясперс",
-          text: "«Світогляд — це не просто знання, а те, що виявляється в оцінках, у життєвій позиції, у ієрархії цінностей людини».",
-          tip: "Скажи на іспиті: «Як підкреслював К. Ясперс у «Психології світоглядів», світогляд визначає не просто те, що ми знаємо про світ, а те, як ми в ньому діємо»."
-        },
-        written: [
-          "<b>Світогляд</b> — це цілісна система узагальнених почуттів, інтуїтивних уявлень, знань, переконань і цінностей про навколишній світ, місце людини в ньому, її ставлення до світу, самої себе та інших людей. Світогляд виступає духовно-практичним орієнтиром поведінки суб’єкта.",
-          "<b>Рівні світогляду:</b> 1) <b>світовідчуття</b> (чуттєво-емоційний рівень переживання світу); 2) <b>світосприйняття</b> (наочний образ світу в уявленнях); 3) <b>світорозуміння</b> (вищий, раціонально-теоретичний рівень осмислення). <b>Структурні компоненти:</b> знання, цінності та ідеали, віра, почуття та переконання."
-        ],
-        thesis: [
-          "<b>Визначення:</b> система поглядів на світ і місце людини в ньому, що визначає її поведінку.",
-          "<b>3 рівні (знизу вгору):</b> світовідчуття (емоції) → світосприйняття (образи) → світорозуміння (теорія і розум).",
-          "<b>Компоненти:</b> знання + цінності/ідеали + віра + переконання."
-        ],
-        terms: [
-          { word: "Світогляд", def: "система узагальнених почуттів, інтуїтивних уявлень і знань про світ і місце людини в ньому." },
-          { word: "Картина світу", def: "світоглядне відображення об'єктивної реальності, наочний образ освоєної дійсності." },
-          { word: "Цінність", def: "термін, що позначає належне та бажане, на відміну від реального, дійсного." }
-        ],
-        easy: "Світогляд — це внутрішні «окуляри», через які ти дивишся на життя. Спочатку ти світ просто відчуваєш (холодно/страшно/радісно — світовідчуття), потім бачиш картинку (світосприйняття), а потім розумієш причини і робиш висновки (світорозуміння)."
-      },
-      {
-        num: 7,
-        title: "Особливості міфологічного світогляду",
-        quote: {
-          author: "Ернст Кассірер",
-          text: "«У міфі людина не відокремлює себе від природи; вона відчуває себе вплетеною в єдину тканину життя».",
-          tip: "Скажи на іспиті: «За Е. Кассірером, головною рисою міфу є нероздільність (синкретизм) людини та природи, коли весь світ сприймається як живий і одухотворений»."
-        },
-        written: [
-          "<b>Міфологія</b> — історично перша, універсальна форма суспільної свідомості, у якій пояснення світу здійснюється через художньо-образну розповідь (міф) про походження Космосу, богів і героїв. Міф для первісної людини був не вигадкою, а самою реальністю та програмою поведінки (ритуалом).",
-          "<b>Ключові особливості:</b> <b>синкретизм</b> (нероздільність людини й природи, реального й фантастичного, емоцій та мислення), <b>антропоморфізм</b> та <b>гілозоїзм</b> (наділення природи людськими рисами, душею та волею), <b>символічно-образне мислення</b>, <b>циклічне розуміння часу</b> та <b>безумовний авторитет традиції</b>."
-        ],
-        thesis: [
-          "<b>Історично перший тип:</b> пояснює світ через образи богів і героїв, а не через закони логіки.",
-          "<b>Синкретизм:</b> людина не відділяє себе від природи, а думку — від емоцій.",
-          "<b>Антропоморфізм і циклічність:</b> природа олюднюється, час рухається по колу, традиція не підлягає сумніву."
-        ],
-        terms: [
-          { word: "Міфологія", def: "історично перша форма суспільної свідомості, де тлумачення світу здійснюється через міф." },
-          { word: "Віра", def: "духовний акт, що виявляється в здатності беззастережного слідування ідеалу чи традиції." }
-        ],
-        easy: "У міфі немає законів фізики: якщо гримить грім — це не електричний розряд, а бог Перун чи Зевс розсердився. Первісна людина думала картинками, вважала річку й ліс живими істотами, а все в житті сприймала як повторення дій предків."
-      },
-      {
-        num: 8,
-        title: "Загальна характеристика релігійного світогляду",
-        quote: {
-          author: "Сьорен К'єркегор",
-          text: "«Віра починається саме там, де закінчується мислення».",
-          tip: "Скажи на іспиті: «Як зазначав С. К'єркегор, релігійний світогляд спирається на екзистенційний стрибок віри, яка не потребує логічних доказів»."
-        },
-        written: [
-          "<b>Релігійний світогляд</b> — історично більш зріла форма світогляду, в якій долається міфологічна нероздільність людини та природи, але відбувається <b>подвоєння світу</b> на природний (земний, тлінний) і <b>надприродний (трансцендентний)</b> — світ Бога, духу та абсолютних цінностей.",
-          "Головним способом осягнення світу в релігії виступає <b>віра</b> у надприродне. Особливості: <b>теоцентризм</b> (Бог як центр і першопричина буття), <b>сакральність</b> (поділ на священне і світське), <b>практично-культовий характер</b> (обряди, молитва як шлях єднання з Богом) та <b>морально-регулятивна функція</b> (заповіді як основа добра і спасіння душі)."
-        ],
-        thesis: [
-          "<b>Подвоєння світу:</b> чіткий поділ на світ земний (природний) і надприродний (трансцендентний, божественний).",
-          "<b>Основа — віра:</b> беззастережне прийняття надприродного без емпіричної перевірки.",
-          "<b>Мета:</b> єднання людини з Богом, моральне самовдосконалення та спасіння душі через культ і традицію."
-        ],
-        terms: [
-          { word: "Релігія", def: "форма суспільної свідомості, що абсолютизує віру людини в надприродні сили." },
-          { word: "Трансцендентне", def: "поняття, яким позначають буття, що існує поза межами людської свідомості (існування Бога)." },
-          { word: "Іманентність", def: "внутрішнє буття світу, що протистоїть зовнішньому трансцендентному існуванню." }
-        ],
-        easy: "Якщо в міфі боги жили поруч (на горі Олімп), то в релігії світ ділиться навпіл: є наш матеріальний світ і є потойбічний світ Бога, який неможливо помацати чи перевірити в лабораторії. Головний місток туди — не розум, а щира віра і дотримання моральних заповідей."
-      },
-      {
-        num: 9,
-        title: "Наука і філософія в контексті історичності світогляду",
-        quote: {
-          author: "Бертран Рассел",
-          text: "«Наука — це те, що ми знаємо, а філософія — це те, чого ми не знаємо».",
-          tip: "Скажи на іспиті: «Б. Рассел влучно розмежував їхні ролі: щойно певне питання отримує точну експериментальну відповідь, воно переходить із філософії в науку»."
-        },
-        written: [
-          "Історично наука та філософія виникли разом в Античності (як «натурфілософія») внаслідок переходу від міфу до раціонального знання (<b>Логосу</b>). У Новий час відбулася наукова революція, і конкретні науки відокремилися від філософії, виробивши власні експериментальні методи.",
-          "<b>Спільне:</b> раціональність, доказовість, прагнення до об’єктивної істини та критичність. <b>Відмінне:</b> наука вивчає окремі фрагменти реальності, спирається на емпіричну перевірку та прагне однозначності; філософія осягає світ цілісно в граничних категоріях, включає ціннісно-світоглядний вимір і допускає плюралізм концепцій. Філософія виконує <b>методологічну функцію</b> для науки."
-        ],
-        thesis: [
-          "<b>Історія:</b> в Античності були єдині (натурфілософія); у Новий час наука відокремилася завдяки експерименту.",
-          "<b>Спільне:</b> раціональність, логіка, пошук об'єктивної істини.",
-          "<b>Різниця та взаємодія:</b> наука відповідає «як влаштовані факти?», філософія — «який сенс і цінність знань?»; філософія є методологією науки."
-        ],
-        terms: [
-          { word: "Наука", def: "соціально значуща сфера людської діяльності, спрямована на виробництво та систематизацію знань." },
-          { word: "Методологія науки", def: "філософське вивчення засобів і методів наукового пізнання та механізмів розвитку знання." },
-          { word: "Парадигма", def: "умовна модель постановки наукових проблем та способів їх розв'язання в науковому співтоваристві." }
-        ],
-        easy: "Колись філософія була «матір'ю всіх наук» і вивчала все підряд. Потім діти виросли і роз'їхалися (фізика, біологія, психологія), бо навчилися ставити досліди. Але філософія залишилася «стратегом»: наука може створити ядерну бомбу чи ШІ, а філософія питає — чи етично це і чи не знищить це людство."
-      },
-      {
-        num: 10,
-        title: "Гуманізм і гуманність як ціннісно-світоглядні орієнтири",
-        quote: {
-          author: "Протагор (античний софіст)",
-          text: "«Людина є мірою всіх речей: існуючих, що вони існують, і неіснуючих, що вони не існують».",
-          tip: "Скажи на іспиті: «Ця теза Протагора заклала фундамент європейського гуманізму, поставивши людину в центр оцінки всього сущого»."
-        },
-        written: [
-          "<b>Гуманізм</b> — це світоглядна система і ключовий імператив культури, який проголошує людину, її життя, гідність, свободу та право на всебічний розвиток найвищою цінністю. Історично оформився в епоху Відродження (антропоцентризм) як альтернатива середньовічному теоцентризму, а в сучасності став основою концепції прав людини.",
-          "<b>Гуманність</b> — це морально-психологічна якість особистості та практичний вияв гуманізму у повсякденних діях: людяність, співчуття, альтруїзм, повага до гідності Іншого та неприйняття насильства. Гуманізм задає стратегічний ідеал суспільства, а гуманність визначає конкретну етичну поведінку людини."
-        ],
-        thesis: [
-          "<b>Гуманізм (принцип/ідеологія):</b> визнання людини найвищою цінністю, захист її гідності, свободи та прав.",
-          "<b>Гуманність (особиста якість):</b> людяність, милосердя, альтруїзм і повага на практиці.",
-          "<b>Роль сьогодні:</b> головний запобіжник проти тоталітаризму, війни та знецінення людини технологіями."
-        ],
-        terms: [
-          { word: "Гуманізм", def: "один із ключових імперативів культури, який вимагає ставлення до людини як до найвищої цінності." },
-          { word: "Альтруїзм", def: "духовний принцип, спосіб думок і поведінки, спрямований на благо іншої людини." },
-          { word: "Мораль", def: "сукупність норм, правил, принципів поведінки людини, що санкціонуються суспільством." }
-        ],
-        easy: "Гуманізм — це теорія і правило в законі («кожна людина має право на життя і гідність»). А гуманність — це те, як ти поводишся в реальному житті: чи допоможеш слабшому, чи не будеш жорстоким. Гуманізм — у голові й конституції, гуманність — у серці й вчинках."
-      }
-    ];
+    // Масив на 90 питань: усередині поля пусті для подальшого наповнення текстом
+    const questionsData = Array.from({ length: 90 }, (_, index) => ({
+      num: index + 1,
+      title: `Питання ${index + 1}`,
+      quote: "",
+      written: "",
+      thesis: "",
+      terms: "",
+      easy: ""
+    }));
 
-    const listView = document.getElementById('listView');
-    const detailView = document.getElementById('detailView');
-    const questionsListEl = document.getElementById('questionsList');
-    const searchInput = document.getElementById('searchInput');
-    const clearBtn = document.getElementById('clearBtn');
+    const splashScreen = document.getElementById("splashScreen");
+    const listView = document.getElementById("listView");
+    const detailScreen = document.getElementById("detailScreen");
+    const questionsListEl = document.getElementById("questionsList");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
 
-    let currentQuestionNum = null;
-    let currentTab = 1; // За замовчуванням "Письмово"
+    let activeTab = 1; // За замовчуванням "Письмово"
 
-    function renderList(filter = '') {
+    function dismissSplash() {
+      splashScreen.classList.add("hidden");
+    }
+
+    function renderList(filter = "") {
       const q = filter.trim().toLowerCase();
-      const items = questionsData.filter(item => {
+      const filtered = questionsData.filter(item => {
         if (!q) return true;
-        return (
-          String(item.num) === q ||
-          String(item.num).startsWith(q) ||
-          item.title.toLowerCase().includes(q) ||
-          item.quote.author.toLowerCase().includes(q) ||
-          item.written.some(p => p.toLowerCase().includes(q))
-        );
+        return String(item.num) === q || item.title.toLowerCase().includes(q);
       });
 
-      if (!items.length) {
-        questionsListEl.innerHTML = `<div class="no-results">Нічого не знайдено за запитом «${filter}»</div>`;
+      if (!filtered.length) {
+        questionsListEl.innerHTML = `<div class="empty-search">Питань за запитом «${escapeHtml(filter)}» не знайдено.</div>`;
         return;
       }
 
-      questionsListEl.innerHTML = items.map(item => `
-        <div class="q-card" onclick="openQuestion(${item.num})">
-          <div class="q-badge">${item.num}</div>
-          <div class="q-card-title">${item.title}</div>
+      questionsListEl.innerHTML = filtered.map(item => `
+        <div class="q-row" id="q-row-${item.num}" onclick="openQuestion(${item.num})">
+          <div class="q-num-pill">${item.num}</div>
+          <div class="q-row-title">${escapeHtml(item.title)}</div>
+          <div class="q-row-arrow">→</div>
         </div>
-      `).join('');
+      `).join("");
+    }
+
+    function jumpToQuestion(num) {
+      if (searchInput.value.trim() !== "") {
+        searchInput.value = "";
+        renderList("");
+      }
+      const target = document.getElementById(`q-row-${num}`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     function openQuestion(num) {
       const q = questionsData.find(item => item.num === num);
       if (!q) return;
 
-      currentQuestionNum = num;
-      currentTab = 1;
+      document.getElementById("detailHeading").textContent = q.title;
+      document.getElementById("detailBadge").textContent = q.num;
 
-      document.getElementById('detailTitle').textContent = q.title;
-      document.getElementById('detailNum').textContent = q.num;
+      const sections = [
+        { key: "quote", label: "Цитата" },
+        { key: "written", label: "Письмово" },
+        { key: "thesis", label: "Тезисно" },
+        { key: "terms", label: "Терміни" },
+        { key: "easy", label: "Просто" }
+      ];
 
-      document.getElementById('slide-0').innerHTML = `
-        <div class="quote-box">
-          <div class="quote-author">${q.quote.author}</div>
-          <div class="quote-text">${q.quote.text}</div>
-        </div>
-        <div class="quote-tip">💡 ${q.quote.tip}</div>
-      `;
+      sections.forEach((sec, idx) => {
+        const val = (q[sec.key] || "").trim();
+        const paneEl = document.getElementById(`pane-${idx}`);
+        if (val) {
+          paneEl.innerHTML = `<div>${escapeHtml(val).replace(/\n/g, "<br>")}</div>`;
+        } else {
+          paneEl.innerHTML = `
+            <div class="placeholder-box">
+              <div class="placeholder-label">${sec.label} · Питання №${q.num}</div>
+              <div>Поле поки що пусте — текст буде додано пізніше.</div>
+            </div>
+          `;
+        }
+      });
 
-      document.getElementById('slide-1').innerHTML = q.written.map(p => `<p>${p}</p>`).join('');
-
-      document.getElementById('slide-2').innerHTML = `
-        <ul>${q.thesis.map(t => `<li>${t}</li>`).join('')}</ul>
-      `;
-
-      document.getElementById('slide-3').innerHTML = q.terms.map(t => `
-        <div class="term-item">
-          <span class="term-word">${t.word}</span> — ${t.def}
-        </div>
-      `).join('');
-
-      document.getElementById('slide-4').innerHTML = `
-        <div class="easy-tag">Пояснення на пальцях</div>
-        <div class="easy-text">${q.easy}</div>
-      `;
-
-      selectTab(1);
-      listView.style.display = 'none';
-      detailView.classList.add('open');
+      setTab(1);
+      listView.style.display = "none";
+      detailScreen.classList.add("open");
       window.scrollTo(0, 0);
     }
 
     function closeQuestion() {
-      detailView.classList.remove('open');
-      listView.style.display = 'block';
-      currentQuestionNum = null;
+      detailScreen.classList.remove("open");
+      listView.style.display = "block";
     }
 
-    function selectTab(index) {
-      if (index < 0) index = 0;
-      if (index > 4) index = 4;
-      currentTab = index;
+    function setTab(idx) {
+      if (idx < 0) idx = 0;
+      if (idx > 4) idx = 4;
+      activeTab = idx;
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.tab) === index);
+      document.querySelectorAll(".d-tab").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.idx) === idx);
       });
 
       for (let i = 0; i <= 4; i++) {
-        document.getElementById(`slide-${i}`).classList.toggle('active', i === index);
+        document.getElementById(`pane-${i}`).classList.toggle("active", i === idx);
       }
+    }
 
-      document.getElementById('contentCard').scrollTop = 0;
+    function prevTab() {
+      setTab(activeTab > 0 ? activeTab - 1 : 4);
     }
 
     function nextTab() {
-      selectTab(currentTab < 4 ? currentTab + 1 : 0);
+      setTab(activeTab < 4 ? activeTab + 1 : 0);
     }
 
-    let touchStartX = 0;
-    let touchStartY = 0;
+    let touchX = 0;
+    let touchY = 0;
 
-    function handleTouchStart(e) {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
+    function onTouchStart(e) {
+      touchX = e.changedTouches[0].screenX;
+      touchY = e.changedTouches[0].screenY;
     }
 
-    function handleTouchEnd(e) {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
+    function onTouchEnd(e) {
+      const dx = e.changedTouches[0].screenX - touchX;
+      const dy = e.changedTouches[0].screenY - touchY;
 
       if (Math.abs(dy) > Math.abs(dx) || Math.abs(dx) < 45) return;
 
       if (dx < 0) {
-        // Свайп вліво -> рухаємось далі по вкладках вправо
-        selectTab(currentTab + 1);
+        nextTab();
       } else {
-        // Свайп вправо -> повертаємось вліво (наприклад, до Цитати)
-        selectTab(currentTab - 1);
+        prevTab();
       }
     }
 
-    searchInput.addEventListener('input', e => renderList(e.target.value));
-    clearBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      renderList('');
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    searchInput.addEventListener("input", e => renderList(e.target.value));
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderList("");
       searchInput.focus();
     });
 
