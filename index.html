@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Філософія — 90 питань</title>
+  <title>Філософія — Підготовка · 90 питань</title>
   <style>
     :root {
-      --ivory: #F3EBDE;
-      --ivory-card: #FAF6F0;
-      --ivory-soft: #EDE3D3;
+      --bg-base: #F3F5F3;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-solid: #FFFFFF;
       --teal: #42979A;
-      --teal-dark: #2E7275;
+      --teal-dark: #315261;
       --teal-soft: rgba(66, 151, 154, 0.16);
       --rose: #C86D8B;
       --rose-soft: rgba(200, 109, 139, 0.16);
-      --text: #2A3536;
-      --muted: #677778;
-      --border: rgba(66, 151, 154, 0.24);
-      --shadow: 0 6px 18px rgba(42, 53, 54, 0.06);
+      --ivory-soft: #F3EBDE;
+      --text: #26353B;
+      --muted: #65767D;
+      --border: rgba(49, 82, 97, 0.16);
+      --shadow: 0 6px 20px rgba(49, 82, 97, 0.07);
     }
 
     * {
@@ -30,22 +31,29 @@
     html, body {
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--ivory);
       color: var(--text);
       line-height: 1.5;
+      background-color: var(--bg-base);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='600' height='1000' fill='%23F3F5F3'/%3E%3Cpath d='M-20,60 C-10,180 55,260 25,360 C-5,440 -55,410 -40,320' fill='none' stroke='%23CFE3F6' stroke-width='52' stroke-linecap='round'/%3E%3Cpath d='M160,-30 C140,60 240,80 340,-20' fill='none' stroke='%23CFE3F6' stroke-width='54' stroke-linecap='round'/%3E%3Cpath d='M490,-30 C390,90 460,240 420,360 C380,480 210,490 120,600 C30,710 -20,830 -40,940' fill='none' stroke='%23CFE3F6' stroke-width='56' stroke-linecap='round'/%3E%3Cpath d='M620,170 C585,210 585,265 620,305' fill='none' stroke='%23CFE3F6' stroke-width='52' stroke-linecap='round'/%3E%3Cpath d='M630,520 C510,515 470,635 535,715 C580,770 635,755 660,730' fill='none' stroke='%23CFE3F6' stroke-width='54' stroke-linecap='round'/%3E%3Cpath d='M135,1030 C120,910 210,875 275,925 C340,975 415,875 510,895 C585,910 615,965 635,1020' fill='none' stroke='%23CFE3F6' stroke-width='54' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
 
-    /* Привітальний екран (Splash) */
+    /* Привітальний екран */
     #splashScreen {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: var(--ivory);
+      background-color: var(--bg-base);
+      background-image: inherit;
+      background-size: cover;
+      background-position: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px 90px;
+      padding: 28px 24px;
       text-align: center;
       cursor: pointer;
       transition: opacity 0.28s ease, visibility 0.28s ease;
@@ -55,6 +63,18 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+
+    .splash-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 32px rgba(49, 82, 97, 0.1);
+      max-width: 380px;
+      width: 100%;
     }
 
     .splash-badge {
@@ -67,51 +87,40 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .splash-hero {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    @keyframes headNod {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    .nani-cat {
+      transform-origin: 50% 62%;
+      animation: headNod 2.1s ease-in-out infinite;
+      display: block;
     }
 
     .splash-greeting {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--teal-dark);
       letter-spacing: -0.3px;
     }
 
     .splash-sub {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--muted);
       font-weight: 500;
-    }
-
-    .splash-waves {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 120px;
-      pointer-events: none;
-    }
-
-    @keyframes waveHand {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(16deg); }
-      50% { transform: rotate(-10deg); }
-      75% { transform: rotate(14deg); }
-    }
-
-    .waving-paw {
-      transform-origin: 72px 54px;
-      animation: waveHand 1.7s ease-in-out infinite;
     }
 
     /* Головний список */
@@ -125,7 +134,9 @@
       position: sticky;
       top: 8px;
       z-index: 20;
-      background: var(--ivory-card);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 10px 12px 12px;
@@ -137,7 +148,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--ivory);
+      background: rgba(243, 235, 222, 0.55);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 4px 10px;
@@ -189,7 +200,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1.5px solid var(--teal);
-      background: var(--ivory);
+      background: var(--card-solid);
       color: var(--teal-dark);
       font-size: 12px;
       font-weight: 700;
@@ -214,7 +225,9 @@
     }
 
     .q-row {
-      background: var(--ivory-card);
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
@@ -262,7 +275,7 @@
     }
 
     .empty-search {
-      background: var(--ivory-card);
+      background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 28px 18px;
@@ -287,7 +300,9 @@
     }
 
     .detail-top {
-      background: var(--ivory-card);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
@@ -336,7 +351,9 @@
     }
 
     .detail-tabs {
-      background: var(--ivory-card);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 5px;
@@ -373,7 +390,9 @@
 
     .detail-body {
       flex: 1;
-      background: var(--ivory-card);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
@@ -418,7 +437,9 @@
 
     .footer-note {
       flex: 1;
-      background: var(--ivory-card);
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 9px 12px;
@@ -432,7 +453,7 @@
       height: 38px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--ivory-card);
+      background: var(--card-bg);
       color: var(--teal-dark);
       font-size: 17px;
       font-weight: 700;
@@ -448,42 +469,40 @@
 
   <!-- ПРИВІТАЛЬНИЙ ЕКРАН -->
   <div id="splashScreen" onclick="dismissSplash()">
-    <div class="splash-badge">Екзаменаційна шпаргалка · 90 питань</div>
-    <div class="splash-hero">
-      <div class="splash-greeting">привіт від нані!</div>
-      <!-- Векторне звірятко (котик), яке маше лапкою -->
-      <svg width="86" height="86" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="46" cy="52" r="32" fill="#EDE3D3" />
-        <!-- Вушка -->
-        <path d="M24 36L20 15L38 26Z" fill="#C86D8B" />
-        <path d="M26 33L24 20L34 27Z" fill="#FAF6F0" />
-        <path d="M62 28L76 14L72 36Z" fill="#42979A" />
-        <path d="M63 29L72 20L69 33Z" fill="#FAF6F0" />
-        <!-- Голова та тулуб -->
-        <ellipse cx="46" cy="54" rx="22" ry="19" fill="#FAF6F0" stroke="#2A3536" stroke-width="2.4" />
-        <path d="M28 71C28 63 36 59 46 59C56 59 64 63 64 71V80H28V71Z" fill="#FAF6F0" stroke="#2A3536" stroke-width="2.4" />
-        <!-- Очі, носик, вусики -->
-        <circle cx="39" cy="52" r="2.6" fill="#2A3536" />
-        <circle cx="53" cy="52" r="2.6" fill="#2A3536" />
-        <polygon points="46,55 43.5,58 48.5,58" fill="#C86D8B" />
-        <path d="M42 60.5C43.5 62.5 45.2 62.5 46 60.5C46.8 62.5 48.5 62.5 50 60.5" stroke="#2A3536" stroke-width="2" stroke-linecap="round" />
-        <line x1="27" y1="53" x2="34" y2="54" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="27" y1="58" x2="34" y2="57.5" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="58" y1="54" x2="65" y2="53" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="58" y1="57.5" x2="65" y2="58" stroke="#2A3536" stroke-width="1.8" stroke-linecap="round" />
-        <!-- Лапка, що маше -->
-        <g class="waving-paw">
-          <path d="M62 64C70 57 78 46 82 37C83.5 34 88 36 86.5 40C83 49 75 60 66 69Z" fill="#42979A" stroke="#2A3536" stroke-width="2.2" stroke-linejoin="round" />
-          <circle cx="84.5" cy="38.5" r="4.2" fill="#C86D8B" stroke="#2A3536" stroke-width="2" />
-        </g>
-      </svg>
+    <div class="splash-card">
+      <div class="splash-badge">Підготовка · 90 питань</div>
+      <div class="splash-hero">
+        <!-- Котик із малюнка, що плавно нахиляє голову вліво-вправо -->
+        <svg class="nani-cat" width="112" height="112" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Вуса зліва -->
+          <path d="M56 130 L34 142" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M62 137 L44 150" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M69 143 L56 156" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Вуса справа -->
+          <path d="M132 143 L140 158" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M140 138 L151 154" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M148 132 L162 148" stroke="#315261" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Силует голови та вушок -->
+          <path d="M52 106 C47 72 52 38 68 35 C83 32 92 56 96 67 C101 68 106 67 111 65 C119 47 132 30 146 34 C161 38 162 76 157 107 C152 138 128 153 102 153 C73 153 56 135 52 106 Z" fill="#315261"/>
+          <!-- Внутрішня частина лівого вушка -->
+          <path d="M61 81 C58 63 61 48 69 47 C77 46 83 61 84 77 C84 85 78 89 71 89 C65 89 62 86 61 81 Z" fill="#F8F1B8"/>
+          <!-- Внутрішня частина правого вушка -->
+          <path d="M123 76 C126 60 134 45 142 47 C150 49 150 65 146 82 C144 88 138 91 131 90 C125 89 122 83 123 76 Z" fill="#F8F1B8"/>
+          <!-- Велике ліве око (зовнішній овал) -->
+          <ellipse cx="77" cy="117" rx="16" ry="23" transform="rotate(-24 77 117)" fill="#F8F1B8"/>
+          <!-- Зіниця лівого ока -->
+          <ellipse cx="78" cy="116" rx="8.5" ry="13.5" transform="rotate(-22 78 116)" fill="#315261"/>
+          <!-- Велике праве око (зовнішній овал) -->
+          <ellipse cx="131" cy="116" rx="16" ry="23" transform="rotate(20 131 116)" fill="#F8F1B8"/>
+          <!-- Зіниця правого ока -->
+          <ellipse cx="130" cy="115" rx="8.5" ry="13.5" transform="rotate(18 130 115)" fill="#315261"/>
+          <!-- Маленький носик -->
+          <ellipse cx="104" cy="123" rx="5.5" ry="3.6" fill="#F8F1B8"/>
+        </svg>
+        <div class="splash-greeting">привіт від нані!</div>
+      </div>
+      <div class="splash-sub">(натисніть на екран)</div>
     </div>
-    <div class="splash-sub">(натисніть на екран)</div>
-
-    <svg class="splash-waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,78 C320,145 560,15 920,75 C1150,112 1310,60 1440,42 L1440,160 L0,160 Z" fill="#C86D8B" fill-opacity="0.28" />
-      <path d="M0,104 C280,55 640,148 1020,92 C1220,62 1340,86 1440,100 L1440,160 L0,160 Z" fill="#42979A" fill-opacity="0.34" />
-    </svg>
   </div>
 
   <!-- ЕКРАН СПИСКУ 90 ПИТАНЬ -->
